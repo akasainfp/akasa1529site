@@ -302,7 +302,6 @@
     }
     function initEntry() {
         const entry = $('[data-profile-entry]');
-        const entryButton = $('[data-profile-entry-button]');
         const fullscreenButton = $('[data-fullscreen-toggle]');
         const protectedNodes = document.querySelectorAll('.home-link,.profile-stage,.profile-audio-ui,.background-toggle,.fullscreen-toggle,.motion-toggle,.profile-views');
         let entered = false;
@@ -341,7 +340,26 @@
             const duration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 550;
             setTimeout(completeEntry, duration);
         };
-        entry.addEventListener('click', enter);
+        let entryPointer = null;
+        const validEntryPointer = event => event.isPrimary && (
+            (event.pointerType === 'mouse' && event.button === 0) || event.pointerType === 'touch'
+        );
+        entry.addEventListener('pointerdown', event => {
+            if (event.pointerType === 'touch' && !event.isPrimary) {
+                entryPointer = null;
+                return;
+            }
+            if (entered || !validEntryPointer(event)) return;
+            entryPointer = { id: event.pointerId, x: event.clientX, y: event.clientY };
+        });
+        entry.addEventListener('pointerup', event => {
+            if (!entryPointer || event.pointerId !== entryPointer.id) return;
+            const { x, y } = entryPointer;
+            entryPointer = null;
+            if (!validEntryPointer(event) || Math.hypot(event.clientX - x, event.clientY - y) > 12) return;
+            enter();
+        });
+        entry.addEventListener('pointercancel', () => { entryPointer = null; });
         fullscreenButton.addEventListener('click', () => {
             if (document.fullscreenElement) {
                 try { Promise.resolve(document.exitFullscreen()).catch(() => {}); } catch {}
@@ -354,7 +372,6 @@
             if (entered) completeEntry();
         });
         syncFullscreen();
-        entryButton.focus({ preventScroll: true });
     }
     renderProfile(); renderBackground(); renderSocials(); renderMusic(); renderViews(); initEffects(); initMobileGyro(); initBackgroundToggle(); initEntry(); loadPresence();
     window.AkasaFinish.init();

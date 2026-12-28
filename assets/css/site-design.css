@@ -1,0 +1,106 @@
+:root {
+  --ds-space-0: 0;
+  --ds-space-1: 4px;
+  --ds-space-2: 8px;
+  --ds-space-3: 12px;
+  --ds-space-4: 16px;
+  --ds-space-5: 24px;
+  --ds-space-6: 32px;
+  --ds-space-7: 48px;
+  --ds-space-8: 64px;
+  --ds-space-9: 80px;
+  --ds-page-gutter: var(--ds-space-6);
+  --ds-content-max: 1120px;
+  --ds-reading-max: 68ch;
+  --ds-focus: #b6a8ff;
+  --ds-radius: 4px;
+}
+
+html { scroll-padding-top: var(--ds-space-5); }
+body { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+:where(p, li, a, button, label) { overflow-wrap: anywhere; }
+html :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--ds-focus);
+  outline-offset: var(--ds-space-1);
+}
+:where(button, input, select, textarea) { font: inherit; }
+:where(button, [role="button"], input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select) {
+  min-height: 44px;
+}
+:where(textarea) { min-height: 96px; }
+
+.section-container { padding-inline: var(--ds-page-gutter); }
+.footer-content { width: min(100%, calc(var(--ds-content-max) + var(--ds-page-gutter) + var(--ds-page-gutter))); padding-inline: var(--ds-page-gutter); }
+.footer-grid { gap: var(--ds-space-6); margin-bottom: var(--ds-space-8); }
+.footer-col h4 { margin-bottom: var(--ds-space-4); font-size: 0.875rem; line-height: 1.5; }
+.footer-links { gap: var(--ds-space-3); }
+.footer-link, .footer-to-top { display: inline-flex; align-items: center; min-height: 44px; }
+.footer-link, .footer-to-top { font-size: 0.875rem; }
+.footer-bottom { gap: var(--ds-space-4); padding-top: var(--ds-space-5); }
+.footer-bottom, .footer-bottom p, .footer-bottom span { color: #b9b6c2; font-size: 0.75rem; }
+.site-stat { color: #b9b6c2; }
+.site-stat span, .log-date, .change-log h3, .toc-title, .archive-slider-status { font-size: 0.75rem; }
+.discord-join, .tool-url { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.875rem; }
+.toc-links { gap: var(--ds-space-2); font-size: 0.875rem; }
+.toc-links a { display: flex; align-items: center; min-height: 44px; padding: var(--ds-space-2) var(--ds-space-3); color: #b9b6c2; white-space: normal; text-overflow: clip; }
+.toc-links a:hover, .toc-links a:focus-visible { color: #fff; }
+.archive-audio-progress-row { grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--ds-space-2); }
+.archive-audio-secondary { flex-wrap: wrap; }
+
+.content-item { margin-bottom: var(--ds-space-6); padding: var(--ds-space-7); }
+.info-card, .panel { padding: var(--ds-space-6); }
+.blog-card { padding: var(--ds-space-6); }
+.blog-list { gap: var(--ds-space-5); }
+.blog-actions { gap: var(--ds-space-4); margin-top: var(--ds-space-5); padding-top: var(--ds-space-4); }
+.blog-toggle, .blog-like, .blog-copy { min-height: 44px; display: inline-flex; align-items: center; }
+.blog-kicker, .blog-topline, .blog-meta, .blog-category, .blog-copy, .blog-toggle, .blog-like { font-size: 0.75rem; }
+.blog-kicker, .blog-topline, .blog-meta, .blog-footer, .blog-footer .footer-bottom, .blog-footer .footer-bottom span { color: #5b5b5b; }
+.blog-footer .footer-link { color: #555; }
+.blog-shell { width: min(1040px, calc(100% - var(--ds-page-gutter) - var(--ds-page-gutter))); }
+
+.music-main { width: min(var(--ds-content-max), calc(100% - var(--ds-page-gutter) - var(--ds-page-gutter))); padding-top: var(--ds-space-7); padding-bottom: var(--ds-space-9); }
+.music-grid, .music-artist-grid { gap: var(--ds-space-5); }
+.music-card, .music-artist-card { padding: var(--ds-space-5); }
+.music-card-head { gap: var(--ds-space-4); }
+.music-actions, .music-tools, .music-tabs { gap: var(--ds-space-3); }
+.music-tab, .music-button, .music-back, .music-search, .music-select { min-height: 44px; }
+.music-tab, .music-button, .music-back, .music-search, .music-select { font-size: 0.875rem; }
+.music-tab, .music-button, .music-back { padding: var(--ds-space-2) var(--ds-space-3); }
+.music-meta, .music-status, .music-eyebrow { font-size: 0.75rem; }
+.music-meta, .music-artist, .music-hero p { color: #b9b6c2; }
+
+.work-list { gap: var(--ds-space-4); }
+.work-tab { gap: var(--ds-space-4); padding: var(--ds-space-4); }
+.visits-section { padding-top: var(--ds-space-6); }
+.spot { padding-top: var(--ds-space-5); padding-bottom: var(--ds-space-7); }
+.spot-info, .spot-map-actions { gap: var(--ds-space-5); }
+.visit-gallery { gap: var(--ds-space-5) var(--ds-space-4); }
+.work-tab-count, .spot-number, .visit-photo-meta { font-size: 0.75rem; }
+.hero-sub, .pilgrimage-subtitle, .toc-title, .toc-filter-toggle, .archive-slider-status, .archive-audio-time, .section-count, .back-link { font-size: 0.75rem; }
+.timeline-sub, .timeline-note { font-size: 0.75rem; }
+.profile-location, .profile-audio-title, .profile-audio-artist, .profile-audio-creator, .profile-track-counter { font-size: 0.75rem; }
+.profile-audio-credit { font-size: 0.75rem; }
+
+@media (max-width: 899px) {
+  :root { --ds-page-gutter: var(--ds-space-5); }
+  .footer-grid { gap: var(--ds-space-5); margin-bottom: var(--ds-space-7); }
+  .content-item { padding: var(--ds-space-6); }
+}
+@media (max-width: 599px) {
+  :root { --ds-page-gutter: var(--ds-space-4); }
+  .footer-content, .section-container { padding-inline: var(--ds-page-gutter); }
+  .footer-grid { gap: var(--ds-space-5); }
+  .footer-bottom { flex-wrap: wrap; }
+  .content-item, .info-card, .panel, .blog-card, .music-card, .music-artist-card { padding: var(--ds-space-5); }
+  .music-grid, .music-artist-grid { gap: var(--ds-space-4); }
+  .music-main { padding-top: var(--ds-space-6); }
+  .work-list, .visit-gallery { gap: var(--ds-space-4); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .char { animation: none; opacity: 1; filter: none; transform: none; }
+  .anim-box { transition: none; opacity: 1; transform: none; }
+}
+@media (forced-colors: active) {
+  html :is(a, button, input, select, textarea, [tabindex]):focus-visible { outline-color: Highlight; }
+}

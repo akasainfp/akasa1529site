@@ -245,19 +245,22 @@
             .content-item { padding:28px 24px; margin-bottom:18px; }
             .footer-content { padding-inline:20px; }
         }
-    </style></head>
+    </style>    <link rel="stylesheet" href="../assets/css/site-design.css?v=design-1">
+    <link rel="stylesheet" href="../assets/css/birthday.css?v=2">
+</head>
 <body>
     <a class="home-avatar" href="/akasa1529/" aria-label="Quick Profile"><img src="../assets/profile/icon.jpg" width="48" height="48" alt=""></a>
+    <a class="home-birthday-link" href="/birthday/" aria-label="Birthday"><span class="home-birthday-cake" aria-hidden="true">🎂</span></a>
 
     <div id="particles-js"></div>
     <div class="grain"></div>
 
     <section class="hero" id="top">
-        <h1 class="main-title" id="target-title">Akasa1529 | archive</h1>
+        <h1 class="main-title" id="target-title"><span class="home-title-line" data-title-line>Akasa1529</span> <span class="home-title-line" data-title-line>| archive</span></h1>
         <div class="sub-typewriter" id="typewriter-text"></div>
-        <div class="site-stat" aria-label="site total views">
-            <span>Total views</span>
-            <strong id="visitor-count">準備中</strong>
+        <div class="site-stat" aria-label="Site statistics">
+            <div class="site-stat-row"><span>Total views</span><strong id="visitor-count">準備中</strong></div>
+            <div class="site-stat-row"><span data-birthday-label>Birthday countdown</span><strong data-birthday-countdown role="timer">--:--:--</strong></div>
         </div>
     </section>
 
@@ -298,7 +301,7 @@
 
     <footer>
         <div class="footer-content">
-            <div style="margin-bottom: 60px;"><a href="#top" class="footer-link" style="font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.3em;">BACK TO TOP</a></div>
+            <div style="margin-bottom: var(--ds-space-8);"><a href="#top" class="footer-link" style="font-family: var(--font-mono); font-size: 0.875rem; letter-spacing: 0.3em;">BACK TO TOP</a></div>
             <div class="footer-grid">
                 <div class="footer-col">
                     <h4>自己紹介</h4>
@@ -373,7 +376,8 @@
         })();
     </script>
 
-    <script src="../assets/js/site-animations.js?v=20260829"></script><script src="../assets/js/home-page.js?v=20260829"></script><script src="../assets/js/site-counter.js"></script>
-    <script src="../assets/js/site-menu.js?v=20260923-contrast"></script>
+    <script src="../assets/js/site-animations.js?v=20261117-title"></script><script src="../assets/js/home-page.js?v=20260829"></script><script src="../assets/js/site-counter.js"></script>
+    <script src="../assets/js/birthday-countdown.js?v=1"></script>
+    <script src="../assets/js/site-menu.js?v=20261116-pilgrimage"></script>
 </body>
 </html>

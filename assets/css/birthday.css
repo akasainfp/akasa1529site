@@ -1,0 +1,162 @@
+.home-title-line { display: inline-block; white-space: nowrap; }
+.site-stat { gap: var(--ds-space-4); max-width: calc(100% - var(--ds-space-6)); }
+.site-stat-row { display: grid; justify-items: end; gap: var(--ds-space-1); min-width: 0; }
+.site-stat-row strong { font-variant-numeric: tabular-nums; white-space: nowrap; letter-spacing: 0.04em; }
+.home-avatar { bottom: calc(192px + env(safe-area-inset-bottom)); }
+
+.home-birthday-link {
+    position: fixed;
+    right: max(var(--ds-space-5), env(safe-area-inset-right));
+    bottom: calc(256px + env(safe-area-inset-bottom));
+    z-index: 90;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 1px solid rgba(154, 124, 255, 0.5);
+    border-radius: 50%;
+    background: #121016;
+    color: #eee;
+    box-shadow: 0 0 14px rgba(125, 95, 255, 0.2);
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+.home-birthday-link::after {
+    content: 'Birthday';
+    position: absolute;
+    right: calc(100% + var(--ds-space-3));
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 5px 8px;
+    border-radius: var(--ds-radius);
+    background: #121016;
+    color: #eee;
+    font: 11px var(--font-mono);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+}
+.home-birthday-link:hover, .home-birthday-link:focus-visible {
+    transform: scale(1.06);
+    border-color: var(--accent);
+    box-shadow: 0 0 18px rgba(125, 95, 255, 0.32);
+}
+.home-birthday-link:hover::after, .home-birthday-link:focus-visible::after { opacity: 1; }
+.home-birthday-cake { font-size: 1.5rem; line-height: 1; }
+
+.birthday-page {
+    --accent: #7d5fff;
+    --font-main: 'Plus Jakarta Sans', 'Noto Sans JP', sans-serif;
+    --font-mono: 'Space Mono', monospace;
+    margin: 0;
+    background: #000;
+    color: #fff;
+    font-family: var(--font-main);
+    overflow-x: hidden;
+}
+.birthday-page *, .birthday-page *::before, .birthday-page *::after { box-sizing: border-box; }
+.birthday-page #particles-js { position: fixed; inset: 0; z-index: -5; background: #000; }
+.birthday-page .grain {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: url('https://grainy-gradients.vercel.app/noise.svg');
+    opacity: 0.12;
+    pointer-events: none;
+}
+.birthday-main {
+    display: grid;
+    place-items: center;
+    min-height: min(900px, calc(100svh - var(--ds-space-9)));
+    padding: var(--ds-space-9) var(--ds-page-gutter) var(--ds-space-8);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+}
+.birthday-content { width: min(100%, var(--ds-content-max)); min-width: 0; }
+.birthday-avatar {
+    display: block;
+    width: 72px;
+    height: 72px;
+    margin: 0 auto var(--ds-space-5);
+    border: 1px solid rgba(154, 124, 255, 0.5);
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 24px rgba(125, 95, 255, 0.24);
+}
+.birthday-title {
+    margin: 0;
+    font-size: 6rem;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: 0;
+    overflow-wrap: normal;
+}
+.birthday-date { margin: var(--ds-space-5) 0 0; color: #b9b6c2; font: 0.875rem var(--font-mono); }
+.birthday-status { margin: var(--ds-space-7) 0 var(--ds-space-3); color: var(--accent); font: 0.875rem var(--font-mono); }
+.birthday-timer {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--ds-space-4);
+    color: #fff;
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+}
+.birthday-days { font-size: 5rem; }
+.birthday-unit { color: #b9b6c2; font-size: 0.875rem; }
+.birthday-clock { font-size: 5rem; white-space: nowrap; }
+.is-birthday-week .birthday-days, .is-birthday-week .birthday-unit { display: none; }
+.birthday-home-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin-top: var(--ds-space-8);
+    padding: var(--ds-space-2) var(--ds-space-4);
+    border: 1px solid rgba(125, 95, 255, 0.45);
+    color: var(--accent);
+    font: 0.875rem var(--font-mono);
+    text-decoration: none;
+}
+.birthday-home-link:hover, .birthday-home-link:focus-visible { border-color: var(--accent); color: #fff; }
+.birthday-footer { padding: var(--ds-space-7) 0; border-top: 1px solid rgba(255,255,255,0.05); }
+.birthday-footer .footer-content { margin: 0 auto; }
+.birthday-footer .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.birthday-footer .footer-col h4 { color: #b9b6c2; font: 0.875rem var(--font-mono); }
+.birthday-footer .footer-links { display: flex; flex-direction: column; }
+.birthday-footer .footer-link { color: var(--accent); text-decoration: none; }
+.birthday-footer .footer-link:hover { color: #fff; }
+.birthday-footer .footer-bottom { display: flex; justify-content: space-between; border-top: 1px solid rgba(255,255,255,0.1); }
+
+@media (max-width: 899px) {
+    .birthday-title { font-size: 4rem; }
+    .birthday-days, .birthday-clock { font-size: 3.5rem; }
+}
+@media (max-width: 768px) {
+    .hero .main-title { font-size: 3rem; letter-spacing: 0; }
+    .home-title-line { display: block; }
+}
+@media (max-width: 599px) {
+    .hero { container-type: inline-size; }
+    .hero .main-title { font-size: min(2.5rem, 12cqi); }
+    .birthday-content { container-type: inline-size; }
+    .birthday-title { font-size: min(2.75rem, 16cqi); }
+    .birthday-main { min-height: calc(100svh - var(--ds-space-9)); }
+    .birthday-timer { gap: var(--ds-space-2); }
+    .birthday-days, .birthday-clock { font-size: min(2.25rem, 18cqi); }
+    .birthday-footer .footer-bottom { flex-direction: column; gap: var(--ds-space-3); }
+}
+@media (max-height: 500px) {
+    .site-stat { left: var(--ds-space-4); right: auto; bottom: var(--ds-space-4); align-items: flex-start; text-align: left; }
+    .site-stat-row { justify-items: start; }
+    .home-avatar { bottom: calc(var(--ds-space-4) + env(safe-area-inset-bottom)); }
+    .home-birthday-link { bottom: calc(80px + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .home-birthday-link, .home-birthday-link::after { transition: none; }
+}
